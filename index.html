@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<!-- Собрано собрать.py (скилл demka v6) из факты.json + решения.json. Руками не править: поправить решения.json и собрать заново. -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1618 Авеню - салон красоты, Москва, Большая Грузинская ул., 20</title>
+<meta name="description" content="1618 Авеню: салон красоты, Москва, Большая Грузинская ул., 20. Ежедневно 10:00-21:00. 4,7 на Яндекс Картах.">
+<meta name="theme-color" content="#13241d">
+<script>window.__errs=[];addEventListener('error',e=>__errs.push(String(e.message||(e.target&&(e.target.src||e.target.href))||'error').slice(0,120)),true);addEventListener('unhandledrejection',e=>__errs.push('promise: '+String(e.reason).slice(0,100)));</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata:wght@400&amp;family=Jost:wght@400;500;600;700&amp;family=Marck+Script:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e9;--paper:#fffdf9;--ink:#1c2420;--muted:#6a6f69;--line:#e4dccf;--brand:#1f3d33;--brand-ink:#fff;--accent:#a4303f;--accent-ink:#fff;--dark:#13241d;--motif:#c79a5b;--radius:14px;--btn-r:99px;--h:"Prata",system-ui,sans-serif;--t:"Jost",system-ui,sans-serif;--a:"Marck Script",cursive;--hw:400;--metka:"1618 /";--bg0:#f6f1e9;--ink0:#1c2420;--paper0:#fffdf9;--muted0:#6a6f69;--line0:#e4dccf;--motif0:#c79a5b;--brand0:#1f3d33;--inv-bg:#13241d;--inv-ink:#f6f1e9;--inv-paper:#23322b;--inv-muted:#b2b4ac;--inv-line:#33413a;--inv-kick:#c79a5b;}
+/* база.css - техника из каркаса v3 (защита от вылезания, шапка, цены, отзывы, фото, как найти, панель).
+   Цвета и шрифты задаёт собрать.py через :root из решения.json. Здесь дизайн не задаётся. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--t);overflow-x:hidden;overflow-x:clip;font-variant-numeric:lining-nums}
+img{max-width:100%;display:block}
+a{color:inherit} button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--h);font-weight:var(--hw);line-height:1.12;margin:0;overflow-wrap:break-word;hyphens:auto}
+p,li,td,.card,.it{overflow-wrap:break-word}
+section{padding:72px 0;overflow:hidden;overflow:clip;position:relative}
+section.alt{background:var(--paper)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;position:relative}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.kicker{display:inline-block;font:700 12px/1 var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.h2{font-size:clamp(26px,4vw,40px);max-width:22ch}
+.lead{color:var(--muted);font-size:17px;max-width:60ch;margin:12px 0 0}
+.mark{font:600 11px/1 var(--t);background:#fff3c4;color:#6b5400;border-radius:6px;padding:3px 6px;vertical-align:middle;white-space:nowrap;letter-spacing:0;text-transform:none}
+em.acc{font-style:normal;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:var(--btn-r);border:0;font:var(--hw) 16px/1.1 var(--h);text-decoration:none;max-width:100%;text-align:center;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-line{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.btn svg{width:20px;height:20px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* полоса демо */
+.demo{background:var(--dark);color:#fff;font-size:13px;line-height:1.35;padding:9px 44px 9px 16px;position:relative;text-align:center}
+.demo button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;width:34px;height:34px;line-height:1}
+
+/* шапка */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:16px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;min-width:0}
+.logo img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff}
+.logo b{font:var(--hw) 18px/1.05 var(--h);white-space:nowrap}
+nav.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{text-decoration:none;font:600 14px/1 var(--t);color:var(--muted);padding:10px 12px;border-radius:10px;white-space:nowrap}
+nav.menu a:hover{color:var(--ink);background:var(--line)}
+.hdr-phone{margin-left:auto;font:var(--hw) 16px/1 var(--h);text-decoration:none;white-space:nowrap;flex:none}
+
+/* общее для первых экранов */
+.hero{position:relative;padding:0}
+.hero h1{font-size:clamp(32px,4.4vw,56px);max-width:18ch}
+.hero p.sub{font-size:clamp(16px,1.6vw,19px);max-width:46ch;margin:16px 0 22px;opacity:.92}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;background:rgba(127,127,127,.16);border-radius:99px;padding:7px 12px;margin-bottom:18px;max-width:100%}
+.status i{width:9px;height:9px;border-radius:50%;background:#3ecf6e;box-shadow:0 0 0 4px rgba(62,207,110,.25);flex:none}
+.status.off i{background:#e0a33c;box-shadow:0 0 0 4px rgba(224,163,60,.25)}
+.rate{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;opacity:.9}
+.promo-chip{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;border-radius:10px;padding:8px 12px;margin:0 0 16px;max-width:100%}
+
+/* фишка: общие детали (каждая фишка добавляет свой CSS) */
+.fk{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:26px;align-items:start}
+.fk-p{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0;color:var(--ink)}
+.fk-p>b,.fk-p .lbl{display:block;font:var(--hw) 15px/1.3 var(--h);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 14px;font-weight:600;font-size:14px;max-width:100%;text-align:left;line-height:1.25}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chip small{opacity:.7;font-weight:500}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px dashed var(--line);padding-top:14px;margin:14px 0}
+.sum b{font:var(--hw) clamp(24px,4vw,32px)/1 var(--h);white-space:nowrap}
+.hint{color:var(--muted);font-size:13px;margin:10px 0 0}
+.fk-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.fk-row:first-child{border-top:0}
+.fk-row .pr{font-weight:700;white-space:nowrap}
+.fk input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.qty{display:inline-flex;align-items:center;gap:6px;flex:none}
+.qty button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;line-height:1}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.fk .btn-main{width:100%}
+.fk-empty{color:var(--muted);font-size:14px;padding:6px 0}
+@media (max-width:820px){.fk{grid-template-columns:minmax(0,1fr)}}
+
+/* цены */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;margin:22px 0 10px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.search{width:100%;max-width:420px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--paper)}
+.plist{margin-top:14px;background:var(--paper);border-radius:var(--radius);border:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:13px 18px;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow b{font-weight:600}
+.prow .pr{font:var(--hw) 16px/1.3 var(--h);white-space:nowrap;text-align:right}
+.prow small{grid-column:1/-1;color:var(--muted)}
+.pnote{color:var(--muted);font-size:13px;margin-top:10px}
+
+/* карточки, почему мы */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+.card h3{font-size:19px;margin-bottom:8px}
+.card q{display:block;color:var(--muted);font-style:italic;margin-top:10px;font-size:14px}
+.nums{display:grid;gap:0;margin-top:22px;counter-reset:n}
+.nums .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line);counter-increment:n}
+.nums .row:before{content:"0" counter(n);font:var(--hw) 40px/1 var(--h);color:var(--accent)}
+.nums h3{font-size:21px;margin-bottom:6px}
+.nums q{display:block;color:var(--muted);font-style:italic;margin-top:8px;font-size:14px}
+
+/* отзывы */
+.rv-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:18px 0 22px}
+.rv-top .big{font:var(--hw) 44px/1 var(--h)}
+.rev .who{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.rev .who span{color:var(--muted);font-weight:400;font-size:13px;white-space:nowrap}
+.stars{color:#f5b301;letter-spacing:2px;font-size:14px;margin:4px 0 8px}
+.lenta{display:grid;grid-auto-flow:column;grid-auto-columns:min(340px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.lenta>*{scroll-snap-align:start}
+
+/* фото + просмотр */
+.gal{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal button{border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+.gal.mozaika button:first-child{grid-column:span 2;grid-row:span 2}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:86vh;border-radius:10px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:28px;line-height:1}
+.lb .x{top:14px;right:14px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+
+/* доп. блоки: акция, шаги, команда, вопросы, цифры */
+.promo{background:var(--accent);color:var(--accent-ink);padding:34px 0}
+.promo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.promo h2{font-size:clamp(22px,3vw,32px);max-width:28ch}
+.promo p{margin:6px 0 0;opacity:.9;max-width:60ch}
+.promo .btn{background:var(--accent-ink);color:var(--accent)}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin-top:26px;counter-reset:s}
+.steps .card{counter-increment:s;position:relative;padding-top:58px}
+.steps .card:before{content:counter(s);position:absolute;left:22px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:var(--hw) 15px/1 var(--h)}
+.team{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));margin-top:26px}
+.team .card{text-align:center}
+.team img,.team .ava{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 12px;background:var(--line)}
+.team .ava{display:grid;place-items:center;font:var(--hw) 34px/1 var(--h);color:var(--brand)}
+.team span{color:var(--muted);font-size:14px}
+.faq{margin-top:22px;max-width:820px}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq summary{font:var(--hw) 17px/1.35 var(--h);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"-"}
+.faq p{margin:10px 0 0;color:var(--muted)}
+.stats{padding:30px 0;background:var(--dark);color:#fff}
+.stats .wrap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.stats b{display:block;font:var(--hw) clamp(30px,4vw,44px)/1 var(--h);color:var(--accent)}
+.stats span{opacity:.8;font-size:14px}
+
+/* как найти */
+.find{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin-top:24px}
+.it{display:flex;gap:12px;margin-bottom:16px}
+.it .ic{width:42px;height:42px;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.it .ic svg{width:20px;height:20px}
+.it span{display:block;color:var(--muted);font-size:14px}
+.entr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin:18px 0}
+.entr img{width:110px;height:110px;object-fit:cover;border-radius:12px}
+.map{min-height:380px;border-radius:var(--radius);overflow:hidden;background:var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+footer{background:var(--dark);color:rgba(255,255,255,.8);padding:40px 0 30px;font-size:14px}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+footer a{color:#fff}
+footer img{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;margin-bottom:10px}
+
+/* нижняя панель на телефоне */
+.bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;grid-template-columns:1fr 1fr 1.4fr;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:12px;text-decoration:none;font:600 12px/1.1 var(--t);text-align:center;min-width:0;color:var(--ink)}
+.bar a svg{width:20px;height:20px}
+.bar a.main{background:var(--accent);color:var(--accent-ink);flex-direction:row;font:var(--hw) 14px/1.1 var(--h);gap:7px;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .find{grid-template-columns:minmax(0,1fr)}
+  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .hdr{flex-wrap:wrap;gap:0 12px;min-height:0;padding-top:8px}
+  nav.menu{order:3;flex-basis:100%;margin:4px -8px 0}
+  .bar{display:grid}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  section{padding:56px 0}
+}
+@media (max-width:560px){
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logo img{width:38px;height:38px}
+  .hero .btns .btn{flex:1 1 100%}
+  .map,.map iframe{min-height:300px}
+  .nums .row{grid-template-columns:52px minmax(0,1fr);gap:12px}
+  .nums .row:before{font-size:30px}
+}
+@media (max-width:400px){
+  .wrap{padding:0 14px}
+  .btn{padding:0 16px;font-size:15px}
+  .logo b{font-size:16px}
+  .hdr-phone{font-size:14px}
+  .prow{padding:12px 14px}
+  .fk-p{padding:18px}
+}
+
+.hero.v-foto{color:#fff;background:var(--dark)}
+.hero.v-foto .bg{position:absolute;inset:0;background:center/cover no-repeat}
+.hero.v-foto .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.3))}
+.hero.v-foto .wrap{padding-top:clamp(48px,9vh,110px);padding-bottom:clamp(48px,9vh,110px)}
+.hero.v-foto .status{background:rgba(255,255,255,.14)}
+@media (max-width:820px){.hero.v-foto .bg:after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85))}}
+/* насыщенность.css (v6) - богатое оформление по умолчанию: тона секций, текстуры, бегущая строка, бейдж,
+   фото-полоса, призыв с фото-фоном, крупный текст на фоне, иконки. Цвета - из :root (собрать.py), --*0 = исходные цвета темы.
+   Подключается всегда (выключить всё: "насыщенно": false). Приёмы из приёмы.css идут после и могут перебить фон. */
+
+/* зерно (svg-шум) - для «бумаги» и фото */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section.alt{background-image:var(--grain)}
+
+/* тон «бренд»: фирменный цвет, косые полосы, свечение */
+section.t-brand{--bg:var(--brand);--ink:var(--brand-ink);--muted:color-mix(in srgb,var(--brand-ink) 80%,transparent);--line:color-mix(in srgb,var(--brand-ink) 24%,transparent);--paper:color-mix(in srgb,var(--brand-ink) 10%,transparent);--motif:var(--brand-ink);
+  background:radial-gradient(ellipse at 85% 0%,rgba(255,255,255,.16),transparent 55%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--brand-ink) 7%,transparent) 0 2px,transparent 2px 16px),var(--brand);color:var(--ink)}
+section.t-brand .kicker{color:var(--brand-ink);opacity:.85}
+section.t-brand em.acc{color:var(--brand-ink)}
+section.t-brand .fk-p{--bg:var(--bg0);--ink:var(--ink0);--muted:var(--muted0);--line:var(--line0);--paper:var(--paper0);--motif:var(--motif0);color:var(--ink);box-shadow:0 26px 60px -22px rgba(0,0,0,.55)}
+section.t-brand .fk>.fk-p:last-child{border-top:6px solid var(--accent)}
+
+/* тон «инверсия»: светлая тема -> тёмный блок, тёмная -> светлый; сетка линий */
+section.t-inv{--bg:var(--inv-bg);--ink:var(--inv-ink);--muted:var(--inv-muted);--line:var(--inv-line);--paper:var(--inv-paper);
+  background:linear-gradient(var(--inv-line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--inv-line) 1px,transparent 1px) 0 0/44px 44px,var(--inv-bg);color:var(--ink)}
+section.t-inv .kicker,section.t-inv em.acc{color:var(--inv-kick)}
+section.t-inv .card{box-shadow:0 16px 40px -26px rgba(0,0,0,.5)}
+
+/* крупный декоративный текст на фоне секции */
+.deco{position:absolute;left:0;right:0;top:14px;overflow:hidden;white-space:nowrap;text-align:right;padding-right:2vw;font:var(--hw) clamp(84px,16vw,230px)/.9 var(--h);text-transform:uppercase;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--ink) 15%,transparent);pointer-events:none;user-select:none}
+section.t-brand .deco{-webkit-text-stroke:0;color:color-mix(in srgb,var(--brand-ink) 12%,transparent)}
+
+/* иконки в «почему мы» */
+.ico{width:54px;height:54px;border-radius:calc(var(--radius) * .6 + 6px);background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;margin-bottom:16px;box-shadow:5px 5px 0 color-mix(in srgb,var(--accent) 75%,transparent)}
+.ico svg{width:27px;height:27px}
+section.t-brand .ico{background:var(--brand-ink);color:var(--brand)}
+
+#why .grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+
+/* кавычка у отзывов */
+.rev{position:relative}
+.rev:before{content:"\201C";position:absolute;right:16px;top:2px;font:700 76px/1 Georgia,serif;color:var(--brand);opacity:.25;pointer-events:none}
+
+/* бегущая строка под первым экраном - наклонная лента */
+.beg-w{position:relative;z-index:5;overflow:hidden;margin:-20px 0;padding:14px 0}
+.beg{background:var(--accent);color:var(--accent-ink);transform:rotate(-1.3deg);margin:0 -30px;padding:13px 0;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.beg-t{display:flex;width:max-content;animation:beg 46s linear infinite}
+.beg-t span,.beg-t i{font:var(--hw) clamp(15px,1.7vw,21px)/1 var(--h);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;padding:0 16px}
+.beg-t i{font-style:normal;opacity:.55}
+@keyframes beg{to{transform:translateX(-50%)}}
+
+/* бейдж-логотип: кольцо с текстом крутится, в центре логотип или рейтинг */
+.badge{position:relative;width:112px;height:112px;margin:0 0 18px;flex:none}
+.badge svg{width:100%;height:100%;animation:spin 26s linear infinite;display:block}
+.badge circle{fill:var(--brand)}
+.badge text{fill:var(--brand-ink);font:var(--hw) 15px var(--h);letter-spacing:.08em;text-transform:uppercase}
+.badge img,.badge b{position:absolute;left:24%;top:24%;width:52%;height:52%;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 4px var(--accent)}
+.badge b{display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:var(--hw) 22px/1 var(--h)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero.v-foto .badge,.hero.v-card .badge{position:absolute;right:20px;top:50%;width:clamp(140px,14vw,190px);height:clamp(140px,14vw,190px);margin:0;transform:translateY(-50%)}
+@media (max-width:820px){.hero.v-split .badge,.hero.v-collage .badge{position:absolute;right:12px;top:calc(clamp(36px,6vh,72px) + 10px);width:80px;height:80px;margin:0;z-index:2}}
+@media (max-width:820px){.hero.v-foto .badge,.hero.v-card .badge{position:relative;right:auto;top:auto;transform:none;width:92px;height:92px;margin:0 0 16px}.badge{width:92px;height:92px}}
+
+/* первый экран «фото» - выше, крупнее, зерно и фирменный оттенок снизу */
+.hero.v-foto{min-height:min(80vh,660px);display:flex;align-items:center}
+.hero.v-foto .wrap{width:100%}
+.hero.v-foto h1{font-size:clamp(38px,5.6vw,78px);line-height:1.02;max-width:15ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero.v-foto .bg:after{background:var(--grain),linear-gradient(0deg,color-mix(in srgb,var(--brand) 45%,transparent),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.3) 78%)}
+.hero.v-foto .btn-line,.hero.v-card .btn-line{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.hero.v-card .btn-line{background:var(--paper);color:var(--ink);border-color:var(--line)}
+@media (max-width:820px){.hero.v-foto .bg:after{background:var(--grain),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.86))}}
+
+/* фото-полоса между секциями */
+.phline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:clamp(150px,17vw,250px);overflow:hidden;border-block:6px solid var(--brand);background:var(--dark)}
+.phline img{width:100%;height:100%;object-fit:cover}
+.phline img:nth-child(2n){filter:saturate(1.15) contrast(1.05)}
+@media (max-width:820px){.phline{grid-template-columns:repeat(3,minmax(0,1fr))}.phline img:nth-child(n+4){display:none}}
+
+/* призыв к записи - фото-фон */
+section.cta{color:#fff;background:var(--dark) center/cover no-repeat;padding:clamp(70px,10vw,120px) 0}
+section.cta:before{content:"";position:absolute;inset:0;background:var(--grain),linear-gradient(100deg,color-mix(in srgb,var(--dark) 94%,transparent) 30%,color-mix(in srgb,var(--brand) 55%,transparent))}
+section.cta .kicker{color:var(--accent)}
+section.cta h2{font-size:clamp(32px,5vw,64px);max-width:16ch;line-height:1.02}
+section.cta p{font-size:18px;max-width:46ch;margin:16px 0 24px;opacity:.9}
+section.cta .btn-line{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+section.cta .status{background:rgba(255,255,255,.14)}
+section.cta .deco{-webkit-text-stroke:2px rgba(255,255,255,.14)}
+
+/* цифры - полосы */
+.stats{background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px),var(--dark)}
+
+@media (prefers-reduced-motion:reduce){.beg-t,.badge svg{animation:none}}
+
+.h2:after{content:"";display:block;width:90px;height:9px;margin-top:14px;border-top:2px solid var(--motif);border-bottom:2px solid var(--motif)}
+.kicker:before{content:var(--metka) " ";color:var(--ink);opacity:.55}
+
+.k-calc .qty button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.k-calc .k-dup{display:none}
+@media (min-width:821px){.k-calc .js-k-right{position:sticky;top:96px}}
+@media (max-width:820px){.k-calc .k-dup{display:flex}}
+
+
+</style>
+</head>
+<body>
+<div class="demo" id="demo"><span>Демо-версия сайта для <b>«1618 Авеню»</b>. Логотип, фото, цены и отзывы взяты с Яндекс Карт.</span><button aria-label="Закрыть" onclick="this.parentNode.remove()">×</button></div>
+<header id="top"><div class="wrap hdr"><a class="logo" href="#top"><b>1618 Авеню</b></a><nav class="menu" aria-label="Меню"><a href="#fishka">Визит</a><a href="#prices">Цены</a><a href="#why">Почему мы</a><a href="#reviews">Отзывы</a><a href="#photos">Фото</a><a href="#find">Как найти</a></nav><a class="hdr-phone js-tel" href="#">+7 985 888-99-35</a></div></header>
+<main>
+<section class="hero v-foto" id="hero"><div class="bg" style="background-image:url(&quot;https://avatars.mds.yandex.net/get-altay/17677530/2a0000019e30fa33f5727f93de1178fd0d9f/XXXL&quot;)"></div><div class="wrap"><div class="badge" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="bdg" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs><circle cx="100" cy="100" r="99"/><text><textPath href="#bdg" textLength="490" lengthAdjust="spacing">1618 Авеню · ★ 4,7 · 1618 Авеню · ★ 4,7 · </textPath></text></svg><b>4,7</b></div><div class="status js-status-box"><i></i><span class="js-status">Открыто</span></div><h1>Стрижка, ногти, лицо - <em class="acc">за один визит</em></h1><p class="sub">Парикмахеры, маникюр, косметолог и массаж под одной крышей у метро Баррикадная.</p><div class="btns"><a class="btn btn-main js-main" href="#fishka">Собрать визит</a><a class="btn btn-line js-tel" href="#">Позвонить</a></div><div class="rate"><span>★ 4,7 на Яндекс Картах</span><span>131 оценка</span></div></div></section>
+<div class="beg-w" aria-hidden="true"><div class="beg"><div class="beg-t"><span>Удаление волос на лице.</span><i>✦</i><span>Подмышки.</span><i>✦</i><span>Бикини классика.</span><i>✦</i><span>Уход TOKIO INKARAMI</span><i>✦</i><span>Архитектура бровей.</span><i>✦</i><span>Коррекция бровей.</span><i>✦</i><span>Микротоковая терапия ZEMITS.</span><i>✦</i><span>Стрижка</span><i>✦</i><span>Умная стрижка</span><i>✦</i><span>Удаление волос на лице.</span><i>✦</i><span>Подмышки.</span><i>✦</i><span>Бикини классика.</span><i>✦</i><span>Уход TOKIO INKARAMI</span><i>✦</i><span>Архитектура бровей.</span><i>✦</i><span>Коррекция бровей.</span><i>✦</i><span>Микротоковая терапия ZEMITS.</span><i>✦</i><span>Стрижка</span><i>✦</i><span>Умная стрижка</span><i>✦</i></div></div></div>
+<section class="t-brand" id="fishka"><div class="deco" aria-hidden="true">Свой визит</div><div class="wrap"><span class="kicker">Свой визит</span><h2 class="h2">Соберите свой день красоты - сумма сразу</h2><p class="lead">Отметьте, что хотите сделать за один приход: маникюр и окрашивание можно параллельно. Цены из прайса салона.</p>
+<div class="fk k-calc rv">
+  <div class="fk-p"><span class="lbl">Что делаем сегодня </span><div class="chips js-k-cats"></div><div class="js-k-list"></div>
+    <div class="sum k-dup"><span>Итого</span><b class="js-k-sum2"></b></div></div>
+  <div class="fk-p js-k-right"><span class="lbl">Ваш визит</span><div class="js-k-sel"></div>
+    <div class="sum"><span>Итого</span><b class="js-k-sum"></b></div>
+    <a class="btn btn-main js-k-send" href="#"></a><p class="hint js-note"></p></div>
+</div>
+</div></section>
+<section class="alt" id="prices"><div class="wrap"><span class="kicker">Цены</span><h2 class="h2">Цены без сюрпризов</h2><div class="tabs js-tabs" role="tablist"></div><input class="search js-search" type="search" placeholder="Найти услугу" aria-label="Поиск"><div class="plist js-plist"></div><div class="pnote js-pnote"></div></div></section>
+<div class="phline" aria-hidden="true"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/17700564/2a0000019f5ff2c923b54035476d34f12a31/L" alt=""><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16465668/2a00000198fc04ac37fa95c01b566a235f76/L" alt=""><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16823151/2a0000019817cf66ab324bc06f64c1ed8b5e/L" alt=""><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/20706988/2a000001a1269df264828ec2b40697604ff0/L" alt=""><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/17754824/2a0000019d2dd9178d4e24faf43ce6eaf9b6/L" alt=""></div>
+<section class="t-inv" id="why"><div class="wrap"><span class="kicker">Почему мы</span><h2 class="h2">За что нас выбирают</h2><div class="grid" style="margin-top:22px"><div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V3h6a4.5 4.5 0 0 1 0 9H6M6 16h9"/></svg></div><h3>Всё в одном месте</h3><div>Стрижка, окрашивание, ногти, брови, косметолог и массаж - без беготни по городу.</div><q>Красила волосы и параллельно сделала маникюр. Шикарный сервис! - Ольга Б.</q></div><div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>К мастерам возвращаются годами</h3><div>Постоянные клиенты ходят по несколько лет и приводят своих.</div><q>Хожу сюда уже несколько лет. Здесь работают профессионалы своего дела. - Елена Б.</q></div><div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/></svg></div><h3>Уют без суеты</h3><div>Живые цветы, чай, спокойная атмосфера в самом центре.</div><q>Всегда уютно, чисто и приятно. - Mayya F.</q></div><div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></div><h3>Есть мужской зал</h3><div>Стрижки, борода, камуфляж седины и мужской маникюр.</div><q>Стригусь только здесь! Очень профессионально, заботливо. - Глеб С.</q></div></div></div></section>
+<section class="alt" id="reviews"><div class="deco" aria-hidden="true">4,7</div><div class="wrap"><span class="kicker">Отзывы</span><h2 class="h2">Что пишут клиенты</h2><div class="rv-top"><span class="big">4,7</span><span>131 оценка · 91 отзыв на Яндекс Картах</span><a class="js-ymaps-rv" href="https://yandex.ru/maps/org/1618_avenue/40923749671/reviews/" target="_blank" rel="noopener">Читать все</a></div><div class="lenta"><div class="card rev rv"><div class="who">Юлия М.<span>27 июля 2026</span></div><div class="stars">★★★★★</div><div>Все понравилось. Маникюр сделан аккуратно, мастер Алена работет очень уверенно, ни разу меня не поранила, покрытие ровненькое, без затеков и проплешин. Администратор приветливая. Кофе очень вкусный, атмосфера приятная</div></div><div class="card rev rv"><div class="who">Юлия Ж.<span>26 июня 2026</span></div><div class="stars">★★★★★</div><div>Очень классный салон! Как будто в секретное место попала) . Пришла по отзывам. Искала парикмахерскую- нашла всех мастеров! Очень удивительное место… Рекомендую однозначно!</div></div><div class="card rev rv"><div class="who">Сара Д.<span>11 октября 2025</span></div><div class="stars">★★★★★</div><div>Прекрасный салон,включая обслуживание ,профессионализм мастеров,атмосферу! Была уже несколько раз как на стрижке так и на маникюре,все нравится,планирую посещать и дальше❤️</div></div><div class="card rev rv"><div class="who">Глеб С.<span>16 сентября 2025</span></div><div class="stars">★★★★★</div><div>Стригусь только здесь! Очень профессионально, заботливо и всегда приятная атмосфера. Рекомендую мужские стрижки и коррекцию бороды у любого специалиста! Был у всех- не хочу никого выделять. Все очень классные!</div></div><div class="card rev rv"><div class="who">Наталья<span>16 сентября 2025</span></div><div class="stars">★★★★★</div><div>Все понравилось! Спасибо! Стриглась и красилась у Алексея . По рекомендации . Очень крутой результат 🫶</div></div><div class="card rev rv"><div class="who">Лариса К.<span>21 июля 2025</span></div><div class="stars">★★★★★</div><div>Отличное место! Матер Ольга сотворила невероятную красоту с моими сложными волосами. Отдельное спасибо девочкам на ресепшен. Сервис на высшем уровне!</div></div></div></div></section>
+<section id="photos"><div class="wrap"><span class="kicker">Фото</span><h2 class="h2">Как у нас</h2><div class="gal mozaika js-gal" style="margin-top:22px"><button data-i="0" aria-label="Фото 1"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/17843434/2a0000019ab6d3ecbea5740183743faf4410/L" alt=""></button><button data-i="1" aria-label="Фото 2"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16243748/2a00000198a3e120fadb45e7e0e029083ba3/L" alt=""></button><button data-i="2" aria-label="Фото 3"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16415892/2a0000019b03dbe717fa07bf3d8d3dc457e2/L" alt=""></button><button data-i="3" aria-label="Фото 4"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/20191917/2a000001a08fce45e41fd5a7136ecb0eefc2/L" alt=""></button><button data-i="4" aria-label="Фото 5"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/17700564/2a0000019f5ff2c923b54035476d34f12a31/L" alt=""></button><button data-i="5" aria-label="Фото 6"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16465668/2a00000198fc04ac37fa95c01b566a235f76/L" alt=""></button><button data-i="6" aria-label="Фото 7"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16823151/2a0000019817cf66ab324bc06f64c1ed8b5e/L" alt=""></button><button data-i="7" aria-label="Фото 8"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/20706988/2a000001a1269df264828ec2b40697604ff0/L" alt=""></button><button data-i="8" aria-label="Фото 9"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/17754824/2a0000019d2dd9178d4e24faf43ce6eaf9b6/L" alt=""></button><button data-i="9" aria-label="Фото 10"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/16161139/2a0000019786aede67a8083f1a171b72f6d1/L" alt=""></button><button data-i="10" aria-label="Фото 11"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/15340601/2a00000196a16b2d8d91d4423c944cbd989d/L" alt=""></button><button data-i="11" aria-label="Фото 12"><img loading="lazy" src="https://avatars.mds.yandex.net/get-altay/15395175/2a00000198a3e120d0296dc0015d98b2d7ea/L" alt=""></button></div></div></section>
+<section class="cta" id="cta" style="background-image:url(&quot;https://avatars.mds.yandex.net/get-altay/18914884/2a000001a144c7634d9851e21536af6398a0/XXXL&quot;)"><div class="deco" aria-hidden="true">1618</div><div class="wrap"><span class="kicker">Запись</span><h2>Выберите, что хочется - <em class="acc">остальное мы подскажем</em></h2><p>Напишите в Telegram: подберём мастера и время на удобный день. Работаем ежедневно с 10 до 21.</p><div class="status js-status-box"><i></i><span class="js-status">Открыто</span></div><div class="btns"><a class="btn btn-main" href="#fishka">Написать в Telegram</a><a class="btn btn-line js-tel" href="#">Позвонить</a></div></div></section>
+<section class="alt" id="find"><div class="wrap"><span class="kicker">Как найти</span><h2 class="h2">Как нас найти</h2><div class="find"><div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Москва, Большая Грузинская ул., 20</b><span>Метро Баррикадная 700 м</span></div></div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Ежедневно 10:00-21:00</b><span class="js-status">Открыто</span></div></div><div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b><a class="js-tel" href="#">+7 985 888-99-35</a></b><span class="js-msgs"></span></div></div><div class="btns"><a class="btn btn-main js-route" href="#" target="_blank" rel="noopener">Построить маршрут</a><a class="btn btn-line js-tel" href="#">Позвонить</a></div></div><div class="map"><iframe class="js-map" title="Мы на карте" allowfullscreen></iframe></div></div></div></section>
+</main>
+<footer><div class="wrap">
+<div><b style="color:#fff;font:var(--hw) 20px/1 var(--h)">1618 Авеню</b><p style="margin:10px 0 0;max-width:36ch">Салон красоты 1618 Авеню, Большая Грузинская ул., 20. Вход с ул. Зоологическая.</p></div>
+<div>Москва, Большая Грузинская ул., 20<br>Ежедневно 10:00-21:00<br><a class="js-tel" href="#">+7 985 888-99-35</a></div>
+<div><span class="js-msgs"></span><br><a class="js-ymaps" href="#" target="_blank" rel="noopener">Мы на Яндекс Картах</a><br><span style="opacity:.6">Демо-версия сайта, 2026</span></div>
+</div></footer>
+<nav class="bar" aria-label="Быстрые действия">
+<a class="js-tel" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a><a class="js-route" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Маршрут</a><a class="main" href="#fishka">Запись</a>
+</nav>
+<div class="lb js-lb" role="dialog" aria-modal="true" aria-label="Фото"><button class="x" aria-label="Закрыть">×</button><button class="pv" aria-label="Назад">‹</button><img alt=""><button class="nx" aria-label="Дальше">›</button></div>
+<div class="toast js-toast" role="status"></div>
+<script>
+const DATA = {"name": "1618 Авеню", "phone": "+79858889935", "phoneText": "+7 985 888-99-35", "whatsapp": "79858889935", "telegram": "shevelyuprichesky", "max": "", "vk": "https://vk.com/hands_moscow", "tgDirect": true, "waHello": "Здравствуйте! Пишу с сайта.", "OPEN": "10:00", "CLOSE": "21:00", "closedDays": [], "allDay": false, "lat": 55.765456, "lon": 37.579085, "ymaps": "https://yandex.ru/maps/org/1618_avenue/40923749671/", "rating": "4,7", "ratingCount": 131, "reviewCount": 91, "logo": "", "prices": [{"cat": "1.1.Маникюр", "items": [["Комплекс маникюр женский все включено/ LUXIO, BANDI.", "3 800 ₽", "Комплекс маникюр стандартный"], ["Комплекс пилочный маникюр все включено/ LUXIO, BANDI.", "3 700 ₽", "Комплекс маникюр пилочный"], ["Комплекс пилочный маникюр + P.Shine (Япония)", "3 500 ₽", ""], ["Женский маникюр комбинированный/аппаратный/классический(без покрытия).", "2 000 ₽", "Маникюр без покрытия"], ["Пилочный маникюр (без покрытия)", "2 200 ₽", "Пилочный маникюр"], ["Японский восстанавливающий маникюр P.Shine (без покрытия).", "3 100 ₽", "Японский маникюр P.Shine"], ["SPA-уход для рук и ногтей Bandi.", "1 500 ₽", "SPA-уход глубокое восстановление."], ["Детский маникюр (только с мамой/папой).", "1 000 ₽", "Детский маникюр"], ["Снятие долговременного покрытия.", "600 ₽", ""], ["Снятие твердого гелевого покрытия.", "2 000 ₽", ""]]}, {"cat": "Депиляция для мужчин.", "items": [["Депиляция мужская. Бикини тотальное.", "5 000 ₽", ""], ["Депиляция мужская. Бикини классика.", "4 200 ₽", "Удаление волос в зоне бикини и между ягодиц. Оставляется полоска или треугольник"], ["Депиляция мужская. Лицо 1 зона. (Уши/нос).", "1 500 ₽", ""], ["Депиляция мужская. Грудь.", "4 620 ₽", ""], ["Депиляция мужская. Шея.", "2 100 ₽", ""], ["Депиляция мужская. Подмышки.", "2 700 ₽", ""], ["Мужские плечи.", "2 800 ₽", ""], ["Мужской живот.", "3 030 ₽", "Депиляция мужская. Живот."], ["Мужские руки до локтя/ выше локтя.", "3 200 ₽", "Депиляция мужская. Руки до локтя/ выше локтя."], ["Кисти и пальцы мужских рук.", "1 700 ₽", "Депиляция мужская. Кисти и пальцы рук. Конфидециально."]]}, {"cat": "Депиляция для женщин.", "items": [["Удаление волос на лице (одна зона).", "800 ₽", ""], ["Подмышки.", "1 000 ₽", ""], ["Бикини классика.", "2 000 ₽", ""], ["Бикини глубокое.", "2 500 ₽", ""], ["Бикини тотальное.", "3 200 ₽", ""], ["Ноги до колена/выше колена.", "1 800 ₽", ""], ["Ноги полностью.", "3 000 ₽", ""], ["Руки (до локтя/выше локтя).", "1 500 ₽", "Руки до локтя/выше локтя."], ["Руки полностью.", "2 000 ₽", ""], ["Белая линия. Живот.", "800 ₽", ""]]}, {"cat": "2.7.Уход за волосами", "items": [["Davines - Кератиновое чудо для восстановления поврежденных волос", "5 000 ₽", ""], ["Молекулярный уход Kerastase FUSIO-DOSE", "4 500 ₽", "Kerastase FUSIO-DOSE"], ["Уход TOKIO INKARAMI", "16 000 ₽", "TOKIO INKARAMI"], ["Молекулярное восстановление волос К18", "4 000 ₽", "К18"], ["Ламинирование Sebastian", "4 500 ₽", ""], ["Увлажнение и блеск Lebel Melt Repair", "3 000 ₽", "Lebel Melt Repair"], ["KEUNEКератиновое выпрямление", "12 000 ₽", ""]]}, {"cat": "3.1. Брови и ресницы.", "items": [["Архитектура бровей.", "3 200 ₽", ""], ["Комплекс ламинирование бровей и ресниц.", "7 500 ₽", ""], ["Коррекция бровей.", "1 700 ₽", ""], ["Окрашивание бровей/ресниц.", "1 700 ₽", ""], ["Долговременная укладка бровей (ламинирование).", "4 200 ₽", "Ламинирование бровей."], ["Ламинирование ресниц.", "4 200 ₽", ""], ["Осветление бровей + тонирование.", "3 000 ₽", ""]]}, {"cat": "7.1.Массаж лица.", "items": [["Массаж лица скульптурный 30 мин.", "4 000 ₽", ""], ["Массаж лица скульптурный 55 мин.", "6 000 ₽", ""], ["Микротоковая терапия ZEMITS.", "2 500 ₽", ""], ["Массаж лица по водорослевой маске Vertera.", "6 000 ₽", ""], ["Буккальный массаж лица.", "3 000 ₽", ""], ["Пластифицирующий массаж лица(спина, руки, шея, декольте, голова и лицо). 120 мин", "8 000 ₽", ""]]}, {"cat": "2.1.Стрижки", "items": [["Стрижка (короткие волосы)", "4 000 ₽", "Стрижка на короткие волосы"], ["Стрижка (длинные волосы)", "4 500 ₽", "Стрижка на длинные волосы"], ["Умная стрижка", "5 500 ₽", "Стрижка ПРЕМИУМ класса. Безупречный срез. Укладка не требуется , либо занимает м"], ["Коррекция челки", "1 500 ₽", ""], ["Детская стрижка", "2 500 ₽", ""]]}, {"cat": "Педикюр.", "items": [["Экспресс-педикюр.", "2 800 ₽", ""], ["Женский SMART Педикюр.", "3 500 ₽", "SMART Педикюр."], ["Педикюр проблемной стопы.", "4 500 ₽", "Предлагается при наличии специфических изменений, которые не возможно решить люб"], ["Коррекция вросшего ногтя, тампонада.", "800 ₽", ""], ["SPA-уход за ногами BANDI.", "1 500 ₽", ""]]}, {"cat": "2.8.Мужской зал", "items": [["Стрижка мужская", "4 000 ₽", "Мужская стрижка"], ["Камуфляж седины American Crew", "3 800 ₽", ""], ["Мужской маникюр", "2 500 ₽", ""], ["Мужской SMARTпедикюр", "4 200 ₽", "Мужской педикюр"]]}, {"cat": "8.1.Пилинги и уходы.", "items": [["PRX-T33 (лицо+шея).", "9 000 ₽", "PRX-T33"], ["Глубокое увлажнение и питание .", "7 000 ₽", ""], ["Мощный антиоксидантный уход с витамином C ( mediderma by sesderma).", "8 000 ₽", ""], ["Микронидлинг.", "10 000 ₽", ""]]}, {"cat": "Пилинги и уходы.", "items": [["Всесезонный пилинг PRX-T33 в сочетании с микронидлингом.", "12 000 ₽", ""], ["Лечебный пирог из 5 кислот.", "8 000 ₽", "5-ти ступенчатый пилинг. Комбинация очищение, осветление, увлважнение, разглажив"], ["Пилинг поверхностный всесезонный.", "5 000 ₽", ""], ["Альгинатная маска. Увлажнение, питание, пробиотики, разглаживание.", "2 500 ₽", ""]]}, {"cat": "1.4.Наращивание ногтей", "items": [["Наращивание ногтей.", "7 000 ₽", ""], ["Коррекция нарощенных ногтей.", "5 000 ₽", ""], ["Наращивание 1 ногтя.", "800 ₽", ""]]}, {"cat": "2.2.Укладки", "items": [["Укладка дневная", "3 000 ₽", ""], ["Укладка коктейльная", "4 000 ₽", ""], ["Экспресс укладка", "2 000 ₽", ""]]}, {"cat": "2.5.Сложное окрашивание", "items": [["Тotal Blond", "11 000 ₽", ""], ["Окрашивание волос в технике Air touch", "25 000 ₽", "Air touch"], ["Мелирование волос", "13 500 ₽", "Мелирование. Штопка. Хенд тач."]]}, {"cat": "Массаж и СПА", "items": [["Идеальная всегда.( общий разогревающий массаж+антицеллюлитный массаж+ обертывание горячее/холодное)", "10 000 ₽", "Идеальная всегда. СПА программа 120 мин. Скрабирование/ пилинг (на выбор солевой"], ["Расслабься и худей. ( общий разогреващий массаж+ баночный массаж+ обертывание горячее/холодное)", "12 000 ₽", ""], ["Морской Детокс. 120 мин( разогревающий спа- массаж +баночный массаж +водорослевое обертывание Vertera)", "10 000 ₽", "Морской Детокс. СПА программа 120 мин. СПА-Массаж разогревающий + баночный 30 ми"]]}, {"cat": "ТЕЛО", "items": [["Коррекция силуэта ручная техника 60мин", "5 500 ₽", ""], ["Коррекция силуэта ручная техника 90мин", "7 500 ₽", ""], ["Спортивный по телу 60мин", "6 500 ₽", ""]]}, {"cat": "1.2.Покрытие ногтей", "items": [["Долговременное покрытие BANDI, LUXIO.", "1 800 ₽", "Покрытие BANDI, LUXIO."], ["Покрытие лаком.", "1 000 ₽", ""]]}, {"cat": "1.3.Дизайн ногтей", "items": [["Лучший дизайн всех времен FRENCH.", "1 000 ₽", ""], ["Втирка EMI, LUXIO.", "800 ₽", ""]]}, {"cat": "1.5. Педикюр.", "items": [["Комплекс SMART педикюр + SPA уход. Все включено", "5 200 ₽", ""], ["Комплекс SMART педикюр Все Включено.", "4 900 ₽", ""]]}, {"cat": "Брови и ресницы.", "items": [["Счастье для бровей.", "900 ₽", ""], ["Снятие нарощенных ресниц (с восстановлением).", "1 000 ₽", ""]]}, {"cat": "Макияж", "items": [["Вечерний макияж.", "8 000 ₽", ""], ["Дневной макияж.", "5 000 ₽", ""]]}, {"cat": "Маникюр", "items": [["Укрепление гелем.", "1 500 ₽", ""], ["Парафиновая ванночка.(холодная)", "600 ₽", "Очищение, скрабирование, маска, парафин, массаж. Процедура направлена на увлажне"]]}, {"cat": "Мужская косметология.", "items": [["Комплекс Мужественная Красота 60 мин. Классический протокол.", "7 500 ₽", ""], ["Комплекс Мужественная Красота 90 мин. Расширенный протокол.", "10 000 ₽", ""]]}, {"cat": "Чистки лица и спины.", "items": [["Экспресс-чистка лица", "3 500 ₽", ""], ["Чистка спины.", "9 000 ₽", ""]]}, {"cat": "2.3.Окрашивание", "items": [["Окрашивание корней.", "6 000 ₽", "Окрашивание прикорневой зоны длиной до 2-х см."]]}, {"cat": "2.4.Тонирование", "items": [["Тонирование волос", "6 100 ₽", "Тонирование"]]}, {"cat": "2.6.Уход для кожи головы", "items": [["Глубокое очищение кожи головы LEBEL. Япония.", "2 500 ₽", "Глубокое очищение, отшелушивание и обновление кожи головы LEBEL от оригинального"]]}, {"cat": "5.1. Макияж", "items": [["Коктейльный макияж.", "7 000 ₽", ""]]}, {"cat": "6.1. Свадебный образ невесты.", "items": [["Свадебный образ невесты.", "25 000 ₽", ""]]}, {"cat": "Депиляция для дам.", "items": [["Поясница/плечи.", "1 500 ₽", ""]]}, {"cat": "КОРРЕКЦИЯ ФИГУРЫ И СПА", "items": [["Спортивный по телу 90мин", "8 500 ₽", ""]]}, {"cat": "Мужская косметология", "items": [["Мужская коррекция бровей", "2 200 ₽", "Оформление бровей для мужчин (выщипывание, воск, стрижка бровей по запросу)"]]}, {"cat": "Покрытие ногтей", "items": [["Укрепляющее/увлажняющее/восстановливающее покрытие Bandi, Mavala.", "900 ₽", ""]]}, {"cat": "Уход для кожи головы", "items": [["Пилинг для кожи головы NIOXIN", "4 000 ₽", "Глубокое очищение, отшелушивание и обновление кожи головы NIOXIN от создательниц"]]}, {"cat": "Чистка лица и спины", "items": [["Чистка лица комбинированная.", "6 000 ₽", "Чистка лица"]]}], "priceNote": "Цены с Яндекс Карт. Уточняйте при записи.", "load": {"Пн": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 7, 8, 9, 8, 9, 9, 9, 8, 6, 0, 0, 0], "Вт": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 7, 7, 7, 7, 8, 9, 9, 8, 6, 0, 0, 0], "Ср": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 7, 7, 8, 8, 9, 9, 9, 8, 8, 6, 0, 0, 0], "Чт": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 6, 7, 7, 8, 7, 8, 8, 8, 5, 0, 0, 0], "Пт": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 7, 7, 8, 8, 8, 8, 8, 8, 7, 5, 0, 0, 0], "Сб": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 7, 7, 8, 7, 6, 6, 7, 6, 4, 0, 0, 0], "Вс": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 6, 8, 9, 7, 7, 7, 7, 7, 5, 0, 0, 0]}, "photos": ["17843434/2a0000019ab6d3ecbea5740183743faf4410", "16243748/2a00000198a3e120fadb45e7e0e029083ba3", "16415892/2a0000019b03dbe717fa07bf3d8d3dc457e2", "20191917/2a000001a08fce45e41fd5a7136ecb0eefc2", "17700564/2a0000019f5ff2c923b54035476d34f12a31", "16465668/2a00000198fc04ac37fa95c01b566a235f76", "16823151/2a0000019817cf66ab324bc06f64c1ed8b5e", "20706988/2a000001a1269df264828ec2b40697604ff0", "17754824/2a0000019d2dd9178d4e24faf43ce6eaf9b6", "16161139/2a0000019786aede67a8083f1a171b72f6d1", "15340601/2a00000196a16b2d8d91d4423c944cbd989d", "15395175/2a00000198a3e120d0296dc0015d98b2d7ea"]};
+/* база.js - техника из каркаса v3. DATA вставляет собрать.py перед этим кодом.
+   Утилиты для фишек: $ $$ esc IMG rub num plural toast copyText waLink tgClick send(a,getText) chan() mskNow loadNow(). */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG = (id, size = 'XL') => !id ? '' : /^https?:/.test(id) ? id : 'https://avatars.mds.yandex.net/get-altay/' + id + '/' + size;
+const fill = (sel, html) => $$(sel).forEach(e => e.innerHTML = html);
+const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ') + ' ₽';
+const num = s => typeof s === 'number' ? s : (+(String(s || '').replace(/\s| | /g, '').match(/\d+/) || [0])[0]);
+function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m===1)return a;return c}
+function toast(t){const e=$('.js-toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3000)}
+function copyText(text){ // по Wi-Fi ссылке (http) navigator.clipboard нет - запасной способ через textarea
+  try{ if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text); return true } }catch(e){}
+  const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;
+}
+const waLink = text => 'https://wa.me/' + DATA.whatsapp + '?text=' + encodeURIComponent(text);
+const tgLink = text => 'https://t.me/' + DATA.telegram + (text ? '?text=' + encodeURIComponent(text) : '');
+// Telegram: текст в ссылке (?text= подставляет новые версии) + копия В МОМЕНТ НАЖАТИЯ на случай старых; ссылка - обычная <a> (iPhone блокирует window.open в таймере)
+function tgClick(a, getText){ a.target = '_blank'; a.rel = 'noopener'; const upd = () => a.href = tgLink(getText()); upd(); a.addEventListener('mouseenter', upd); a._upd = upd;
+  a.addEventListener('click', () => { upd(); const ok = copyText(getText()); toast(ok ? 'Текст заявки скопирован - если не подставился, вставьте его в чат' : 'Напишите нам в Telegram'); }); }
+// канал заявки: Telegram-личка → WhatsApp → Telegram-канал → звонок (Дима 05.12: TG популярнее)
+const TG1 = () => DATA.telegram && DATA.tgDirect;
+const chan = () => TG1() ? 'Telegram' : DATA.whatsapp ? 'WhatsApp' : DATA.telegram ? 'Telegram' : 'звонок';
+// кнопка заявки фишки: ссылка обновляется перед переходом; подпись под ней - «это не оплата»
+function send(a, getText){
+  if (TG1()) tgClick(a, getText);
+  else if (DATA.whatsapp) { a.target = '_blank'; a.rel = 'noopener'; const upd = () => a.href = waLink(getText()); upd(); a.addEventListener('click', upd); a.addEventListener('mouseenter', upd); a._upd = upd; }
+  else if (DATA.telegram) tgClick(a, getText);
+  else a.href = 'tel:' + DATA.phone;
+  if (!a.textContent.trim()) a.textContent = TG1() ? 'Отправить в Telegram' : DATA.whatsapp ? 'Отправить в WhatsApp' : DATA.telegram ? 'Написать в Telegram' : 'Позвонить';
+}
+function noteText(){ return TG1() ? 'Это не оплата: откроется Telegram с готовым текстом (он ещё и скопирован), вам ответят и подтвердят.'
+  : DATA.whatsapp ? 'Это не оплата: откроется WhatsApp с готовым текстом, вам ответят и подтвердят.'
+  : DATA.telegram ? 'Это не оплата: текст скопируется, откроется Telegram - вставьте его в чат.' : 'Это не оплата: позвоните, и вам всё подскажут.'; }
+function mskNow(){const p=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',weekday:'short',hourCycle:'h23'}).formatToParts(new Date());
+  const g=t=>(p.find(x=>x.type===t)||{}).value;const wd=['вс','пн','вт','ср','чт','пт','сб'].indexOf(String(g('weekday')).toLowerCase().slice(0,2));return {h:+g('hour'),m:+g('minute'),wd}}
+const toMin = s => { const [h, m] = s.split(':'); return +h * 60 + (+m || 0); };
+const DAYS = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+// загрузка по часам из Яндекса: DATA.load = {Пн:[24 числа 0-9], …}; loadNow() = {v, txt} на текущий час
+function loadNow(){ const t = mskNow(), row = (DATA.load || {})[DAYS[t.wd]]; if (!row) return null; const v = row[t.h] || 0;
+  return { v, txt: v === 0 ? 'сейчас обычно пусто' : v <= 4 ? 'сейчас обычно свободно' : v <= 6 ? 'сейчас средняя загрузка' : 'сейчас обычно много людей' }; }
+
+/* ===== Открыто сейчас (по Москве) ===== */
+function status(){
+  const t = mskNow(), now = t.h * 60 + t.m, o = toMin(DATA.OPEN), c = toMin(DATA.CLOSE);
+  const night = c <= o, dayOff = DATA.closedDays.includes(t.wd);
+  const open = DATA.allDay || (!dayOff && (night ? (now >= o || now < c) : (now >= o && now < c)));
+  const left = ((c - now) + 1440) % 1440;
+  const txt = DATA.allDay ? 'Открыто круглосуточно' : open ? (left <= 60 ? 'Открыто · закроемся через ' + left + ' мин' : 'Открыто сейчас · до ' + DATA.CLOSE)
+                   : (dayOff ? 'Сегодня выходной' : 'Закрыто · откроемся в ' + DATA.OPEN);
+  fill('.js-status', esc(txt));
+  $$('.js-status-box').forEach(e => e.classList.toggle('off', !open));
+}
+
+/* ===== Ссылки, карта, мессенджеры ===== */
+function render(){
+  const D = DATA;
+  $$('.js-tel').forEach(a => a.href = 'tel:' + D.phone);
+  $$('.js-route').forEach(a => a.href = 'https://yandex.ru/maps/?rtext=~' + D.lat + '%2C' + D.lon + '&rtt=auto');
+  $$('.js-ymaps').forEach(a => a.href = D.ymaps);
+  const mp = $('.js-map'); if (mp) mp.src = 'https://yandex.ru/map-widget/v1/?ll=' + D.lon + '%2C' + D.lat + '&z=16&pt=' + D.lon + ',' + D.lat + ',pm2rdl'; // без lazy
+  const tgA = D.telegram && '<a href="' + tgLink(D.tgDirect ? D.waHello : '') + '" target="_blank" rel="noopener">Telegram</a>', waA = D.whatsapp && '<a href="' + waLink(D.waHello) + '" target="_blank" rel="noopener">WhatsApp</a>';
+  const m = [...(D.tgDirect ? [tgA, waA] : [waA, tgA]),
+    D.max && '<a href="' + D.max + '" target="_blank" rel="noopener">MAX</a>', D.vk && '<a href="' + D.vk + '" target="_blank" rel="noopener">ВКонтакте</a>'].filter(Boolean);
+  fill('.js-msgs', m.join(' · '));
+  fill('.js-note', esc(noteText()));
+  renderPrices();
+}
+
+/* ===== Цены: вкладки + поиск ===== */
+let cat = 0;
+function renderPrices(){
+  const P = DATA.prices, box = $('#prices'); if (!box) return; if (!P.length) { box.remove(); return; }
+  const q = $('.js-search').value.trim().toLowerCase();
+  $('.js-tabs').innerHTML = P.length < 2 ? '' : P.map((c, i) => '<button role="tab" class="' + (i === cat && !q ? 'on' : '') + '" data-c="' + i + '">' + esc(c.cat) + '</button>').join('');
+  const rows = q ? P.flatMap(c => c.items.filter(it => it.join(' ').toLowerCase().includes(q))) : P[cat].items;
+  $('.js-plist').innerHTML = rows.length ? rows.map(it => '<div class="prow"><b>' + esc(it[0]) + '</b><span class="pr">' + esc(it[1]) + '</span>' + (it[2] ? '<small>' + esc(it[2]) + '</small>' : '') + '</div>').join('')
+    : '<div class="prow"><b>Ничего не нашли - напишите нам, подскажем</b></div>';
+  $('.js-pnote').innerHTML = DATA.priceNote;
+  $('.js-search').style.display = P.reduce((n, c) => n + c.items.length, 0) > 20 ? '' : 'none';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.js-tabs button'); if (!b) return;
+  cat = +b.dataset.c; $('.js-search').value = ''; renderPrices();
+  const t = $('.js-tabs'), on = t.querySelector('.on'); if (on) t.scrollLeft = on.offsetLeft - 20; // не scrollIntoView: дёргает страницу
+});
+if ($('.js-search')) $('.js-search').addEventListener('input', renderPrices);
+
+/* ===== Просмотр фото ===== */
+let lbI = 0;
+const lbShow = i => { const P = DATA.photos; lbI = (i + P.length) % P.length; $('.js-lb img').src = IMG(P[lbI], 'XXXL'); $('.js-lb').classList.add('on'); };
+document.addEventListener('click', e => { const g = e.target.closest('.js-gal button'); if (g) lbShow(+g.dataset.i); });
+$('.js-lb .x').onclick = () => $('.js-lb').classList.remove('on');
+$('.js-lb .pv').onclick = () => lbShow(lbI - 1); $('.js-lb .nx').onclick = () => lbShow(lbI + 1);
+$('.js-lb').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('on'); });
+document.addEventListener('keydown', e => { if (!$('.js-lb.on')) return; if (e.key === 'Escape') $('.js-lb').classList.remove('on'); if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1); });
+
+/* ===== Появление блоков + страховка таймером (в скрытой панели IntersectionObserver молчит) ===== */
+function reveal(){
+  const els = $$('.rv:not(.in)');
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }); els.forEach(e => io.observe(e)); }
+  setTimeout(() => $$('.rv').forEach(e => e.classList.add('in')), 1800);
+}
+
+</script>
+<script>
+(()=>{const R=document.getElementById("fishka"),F={"кикер": "Свой визит", "заголовок": "Соберите свой день красоты - сумма сразу", "подзаголовок": "Отметьте, что хотите сделать за один приход: маникюр и окрашивание можно параллельно. Цены из прайса салона.", "кнопка": "", "пример": false, "шаг1": "Что делаем сегодня", "шаг2": "Ваш визит", "итог": "Итого", "пусто": "Нажмите «+» у нужных позиций", "текст": "Здравствуйте! Пишу с сайта, хочу записаться на визит:", "кол_во": false, "от": false, "имя": "калькулятор", "меню": "Визит", "позиции": [{"раздел": "Ногти", "название": "Пилочный маникюр (без покрытия)", "цена": 2200}, {"раздел": "Ногти", "название": "Долговременное покрытие BANDI, LUXIO", "цена": 1800}, {"раздел": "Ногти", "название": "Женский SMART педикюр", "цена": 3500}, {"раздел": "Волосы", "название": "Стрижка (длинные волосы)", "цена": 4500}, {"раздел": "Волосы", "название": "Укладка дневная", "цена": 3000}, {"раздел": "Волосы", "название": "Окрашивание корней", "цена": 6000}, {"раздел": "Лицо и брови", "название": "Коррекция бровей", "цена": 1700}, {"раздел": "Лицо и брови", "название": "Окрашивание бровей/ресниц", "цена": 1700}, {"раздел": "Лицо и брови", "название": "Экспресс-чистка лица", "цена": 3500}, {"раздел": "Лицо и брови", "название": "Массаж лица скульптурный, 30 мин", "цена": 4000}, {"раздел": "Мужской зал", "название": "Мужская стрижка", "цена": 4000}, {"раздел": "Мужской зал", "название": "Мужской маникюр", "цена": 2500}]};
+
+let items = F.позиции || [];
+if (F.из_цен) { items = []; DATA.prices.forEach(c => { if (!F.разделы || F.разделы.includes(c.cat)) c.items.slice(0, F.макс || 8).forEach(it => items.push({ раздел: c.cat, название: it[0], цена: it[1], мелко: it[2] })); }); }
+items = items.map(x => ({ ...x, n: num(x.цена) })).filter(x => x.n > 0);
+const cats = [...new Set(items.map(x => x.раздел || ''))].filter(Boolean);
+let cur = cats[0] || ''; const k = items.map(() => 0);
+const q = s => R.querySelector(s), L = q('.js-k-list'), C = q('.js-k-cats');
+const sel = () => items.map((x, i) => [x, k[i]]).filter(v => v[1]);
+const total = () => sel().reduce((s, [x, n]) => s + x.n * n, 0);
+function draw(){
+  C.innerHTML = cats.length > 1 ? cats.map(c => '<button class="chip' + (c === cur ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') : '';
+  L.innerHTML = items.map((x, i) => (cats.length > 1 && x.раздел !== cur) ? '' : '<div class="fk-row"><div><b>' + esc(x.название) + '</b><br><small class="hint" style="margin:0">' + esc(x.мелко ? x.мелко + ' · ' : '') + esc(String(x.цена).includes('₽') ? x.цена : rub(x.n)) + '</small></div><div class="qty">'
+    + (F.кол_во ? (k[i] ? '<button data-m="' + i + '" aria-label="Меньше">−</button><span>' + k[i] + '</span>' : '') + '<button data-p="' + i + '" aria-label="Добавить">+</button>'
+                : '<button data-p="' + i + '" class="' + (k[i] ? 'on' : '') + '" aria-label="Выбрать">' + (k[i] ? '✓' : '+') + '</button>') + '</div></div>').join('');
+  const s = sel();
+  q('.js-k-sel').innerHTML = s.length ? s.map(([x, n]) => '<div class="fk-row"><span>' + esc(x.название) + (n > 1 ? ' × ' + n : '') + '</span><span class="pr">' + rub(x.n * n) + '</span></div>').join('') : '<div class="fk-empty">' + esc(F.пусто) + '</div>';
+  const t = (F.от ? 'от ' : '') + rub(total()); q('.js-k-sum').textContent = t; q('.js-k-sum2').textContent = t;
+}
+R.addEventListener('click', e => {
+  const c = e.target.closest('.js-k-cats .chip'); if (c) { cur = c.dataset.c; draw(); return; }
+  const p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]');
+  if (p) { const i = +p.dataset.p; k[i] = F.кол_во ? k[i] + 1 : (k[i] ? 0 : 1); draw(); }
+  if (m) { const i = +m.dataset.m; k[i] = Math.max(0, k[i] - 1); draw(); }
+});
+send(q('.js-k-send'), () => [F.текст, ...sel().map(([x, n]) => '- ' + x.название + (n > 1 ? ' × ' + n : '') + ', ' + rub(x.n * n)), sel().length ? F.итог + ': ' + (F.от ? 'от ' : '') + rub(total()) : 'Подскажите, что выбрать.'].join('\n'));
+draw();
+
+})();
+</script>
+<script>render(); status(); setInterval(status, 60000); reveal();</script>
+</body>
+</html>
